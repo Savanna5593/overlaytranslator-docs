@@ -6,7 +6,7 @@ title: User Manual
 
 **A Windows app that translates text on your screen and audio playing on your PC in real time**
 
-<small>Applies to v2.2.2 and later · Updated 2026-12-13</small>
+<small>Applies to v2.2.3 and later · Updated 2026-12-13</small>
 
 ## 1. Introduction {#intro}
 
@@ -72,14 +72,14 @@ Each button shows its icon and the assigned shortcut (e.g. `📷 A+T` = ++alt+t+
 
 | Button | Shortcut | Function |
 |---|---|---|
-| ▶ Auto | — | Start / stop automatic translation |
+| ▶ Auto | — | Start / stop automatic translation (stopping also clears the translation left on the frame) |
 | 📷 | ++alt+t++ | Translate once |
 | :material-crop: SEL | ++alt+s++ | Reselect the area to translate |
 | 📸 SNP | ++alt+x++ | Snapshot: translate and copy a dragged area without moving the frame. Right-click for "copy text only" and "ignore areas". **While recording notes, it adds the current screen to the notes** |
 | 🖱 | ++alt+z++ | Click-through: click the game or page behind the frame (the frame turns yellow) |
 | 🔲 FLT / 🪟 SEP | ++alt+w++ | Switch display mode ([chapter 4](#modes)) |
 | 🎧 | ++alt+a++ | Start / stop PC audio translation (green while running) |
-| 📝 REC | — | Start / stop screen + audio notes (orange while recording). Right-click for "Rebuild notes summary" and "Open notes folder" |
+| 📝 REC | — | Start / stop screen + audio notes (orange while recording). Right-click for "What to record", "Rebuild notes summary" and "Open notes folder" |
 | Copy | ++ctrl+shift+c++ | Copy the latest translation. Right-click to copy the original, both, or all history, or toggle auto-copy |
 | 📜 | — | Open translation history |
 | 👁 | — | Temporarily hide / show the overlay |
@@ -172,10 +172,42 @@ While you watch an online meeting, YouTube video, stream, webinar or lecture, th
 3. To keep a particular screen, press **📸 SNP** while recording and it is added right away (or right-click the frame → **📸 Add the current screen to the record**).
 4. When you're done, press **⏹ REC**.
 5. After the last utterance is processed, the AI summary is created and the summary page opens in your browser.
+    - While it is being built, the progress bar in the menu bar moves through **Preparing → Summarizing (long notes show the part, e.g. "Summary 2/5") → Merging → Building page → Summary ready**.
 
 !!! tip "Record without showing subtitles"
 
     Set **Settings → 🎧 Audio → Display** to **Don't show** to record notes without subtitles on screen.
+
+!!! tip "Record without translating the frame"
+
+    Start recording with **▶ Auto** (automatic translation) turned off. The frame just shows the recorded area with an orange line, and screenshots and speech are still recorded. Turning ▶ Auto off while recording also clears the translation left on the frame.
+
+### Choosing what to record
+
+**Right-click 📝 REC** (or the frame, or the tray menu) → **🎛 What to record**.
+
+| Choice | What is recorded |
+|---|---|
+| Screen + audio (default) | Screenshots and speech |
+| Screen only | Screenshots only (no audio) |
+| Audio only | Speech only (no screenshots) |
+
+- **You can switch while recording.** Switching to a choice with audio starts audio translation automatically; switching to one without audio stops the audio translation that the recording started (subtitles you were already using keep running).
+- Your choice is kept for the next recording.
+
+### How your notes are protected
+
+Notes are designed not to get lost:
+
+- **Autosave and recovery**: progress is saved every 10 seconds while recording. If the app or PC stops, the notes are restored automatically the next time you start the app, and you are notified.
+- **No speech is dropped**: lines whose translation failed (AI busy, rate limits, etc.) are kept in the original language.
+- **Follows audio output changes**: if you switch to earphones or Bluetooth while recording, audio capture continues from the new output. If audio capture stops with an error, it restarts automatically (not when you stop 🎧 yourself).
+- **Keeps shooting in long sessions**: as screenshots pile up, the interval widens gradually so shooting continues to the end. The screen at the moment you stop (e.g. the last slide) is also saved.
+- **Tells you when it can't capture**: you are notified when the frame is off-screen or too small, or when saving fails.
+
+!!! warning "Prime Video, Netflix and other protected video"
+
+    Copy-protected video turns black in screen capture because of how Windows works, so it can't be captured. When the screen stays black, the app tells you that protected video can't be captured (audio keeps recording) and does not save the black screens. The summary page also notes that some screens couldn't be captured.
 
 ### What the summary page contains
 
@@ -346,6 +378,12 @@ All can be changed under **Settings → 🎨 Display & Keys** (audio under the *
 ??? question "The AI summary of my notes couldn't be created"
 
     No AI engine key is set, or the free engine is selected. Set up a key such as Gemini following [chapter 8](#engines). The screenshot and speech timeline is saved even without a summary. After setting a key, use **🔄 Rebuild notes summary…** to create the summary later.
+
+    If your key is fine but the AI was busy or rate-limited, the app switches models and retries. Notes that still couldn't be summarized are rebuilt automatically **every 10 minutes** while the app is running and **the next time you start it**, and you are notified when it's done. A failed rebuild never overwrites your existing summary page (including your edits).
+
+??? question "Screens aren't captured when recording Prime Video or Netflix"
+
+    Copy-protected video turns black in screen capture because of how Windows works, so screenshots can't be taken. The app doesn't save the black screens, shows a notice, and keeps recording the audio. To keep screens too, use video or material that isn't copy-protected.
 
 ??? question "I pay for Claude (or ChatGPT), but the connection test fails"
 
