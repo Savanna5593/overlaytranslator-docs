@@ -15,7 +15,7 @@ hide:
 
     ---
 
-    From the first launch to display modes, audio translation, live chat, meeting notes and setting up AI engine API keys
+    From the first launch to display modes, audio translation, live chat, screen + audio notes and setting up AI engine API keys
 
     [Open the User Manual](manual.md)
 
@@ -26,7 +26,7 @@ hide:
     1. [Launch and place a translation frame](manual.md#start)
     2. [Set up an AI engine API key](manual.md#engines)
     3. [Translate PC audio](manual.md#audio)
-    4. [Take meeting notes](manual.md#meeting)
+    4. [Take screen + audio notes](manual.md#meeting)
 
 -   :material-store: **Get the app**
 

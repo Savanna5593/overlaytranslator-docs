@@ -6,7 +6,7 @@ title: User Manual
 
 **A Windows app that translates text on your screen and audio playing on your PC in real time**
 
-<small>Applies to v2.1 and later · Updated 2026-12-12</small>
+<small>Applies to v2.2.2 and later · Updated 2026-12-13</small>
 
 ## 1. Introduction {#intro}
 
@@ -14,7 +14,7 @@ Place a "translation frame" anywhere on your screen and Savanna Overlay Translat
 
 - **Translate on-screen text**: reads the frame with Windows OCR and translates it with AI. It only re-reads when the screen changes, so it stays light.
 - **Translate PC audio**: transcribes speech from videos, streams and meetings on your PC and shows it as subtitles.
-- **Meeting notes**: lines up screenshots of each screen change with what was said, and builds a summary page with an AI summary.
+- **Screen + audio notes**: lines up screenshots of meetings, YouTube, streams or lectures with what was said, and builds a summary page with an AI summary that you can correct in your browser.
 - **Choose your AI engine**: Gemini, ChatGPT (OpenAI), Claude, DeepL, Groq, DeepSeek, Ollama (local AI), plus a free engine that needs no key.
 
 ### System requirements
@@ -64,7 +64,7 @@ A semi-transparent **translation frame** with a **menu bar** on top appears. Clo
 
 !!! tip "Start with the free engine"
 
-    The free engine works out of the box without a key. For more natural translations, Vision translation, or AI summaries in meeting notes, set up an [AI engine API key](#engines).
+    The free engine works out of the box without a key. For more natural translations, Vision translation, or AI summaries in screen + audio notes, set up an [AI engine API key](#engines).
 
 ## 3. Menu bar buttons {#menubar}
 
@@ -75,11 +75,11 @@ Each button shows its icon and the assigned shortcut (e.g. `📷 A+T` = ++alt+t+
 | ▶ Auto | — | Start / stop automatic translation |
 | 📷 | ++alt+t++ | Translate once |
 | :material-crop: SEL | ++alt+s++ | Reselect the area to translate |
-| 📸 | ++alt+x++ | Snapshot: translate and copy a dragged area without moving the frame. Right-click for "copy text only" and "ignore areas" |
+| 📸 SNP | ++alt+x++ | Snapshot: translate and copy a dragged area without moving the frame. Right-click for "copy text only" and "ignore areas". **While recording notes, it adds the current screen to the notes** |
 | 🖱 | ++alt+z++ | Click-through: click the game or page behind the frame (the frame turns yellow) |
 | 🔲 FLT / 🪟 SEP | ++alt+w++ | Switch display mode ([chapter 4](#modes)) |
 | 🎧 | ++alt+a++ | Start / stop PC audio translation (green while running) |
-| 📝 REC | — | Start / stop meeting notes (orange while recording) |
+| 📝 REC | — | Start / stop screen + audio notes (orange while recording). Right-click for "Rebuild notes summary" and "Open notes folder" |
 | Copy | ++ctrl+shift+c++ | Copy the latest translation. Right-click to copy the original, both, or all history, or toggle auto-copy |
 | 📜 | — | Open translation history |
 | 👁 | — | Temporarily hide / show the overlay |
@@ -96,7 +96,7 @@ Choose which buttons appear under **Settings → 🎨 Display & Keys**. ++alt+m+
 | Cyan / blue | Normal (cyan while Auto is on) |
 | Yellow | Click-through |
 | Pink | Live chat mode |
-| Orange | Recording meeting notes |
+| Orange | Recording screen + audio notes |
 | Red dashed | Window lock |
 
 ## 4. Display modes {#modes}
@@ -134,12 +134,12 @@ Translates **audio playing on your PC** — videos, streams, games, online meeti
 
 | Item | Details |
 |---|---|
-| Recognition quality | **Standard (fast)** / **High (slower, more CPU)** |
+| Recognition quality | **Standard (fast)** / **High (slower, more CPU)** / **Light (for low-spec PCs, less accurate)** |
 | Translation engine | Use a different AI engine just for audio. Default: same as text. Engines without a key can't be selected |
-| Display | **Subtitle bar** (movie-style at the bottom of the screen) / **Results window** |
+| Display | **Subtitle bar** (movie-style subtitles) / **Results window** / **Don't show** (keep history and screen + audio notes only) |
 | Subtitle bar font size | 14–64 px |
 | Subtitle bar lines | How many utterances to show at once (1–6, default 2). 3–4 helps with fast speakers |
-| Subtitle bar position | Distance from the bottom. Right-click a frame → **🎧 Adjust subtitle bar position** to drag it anywhere |
+| Subtitle bar position | **Bottom of screen** (default) / **Top of screen**, plus the distance from the screen edge. Right-click a frame → **🎧 Adjust subtitle bar position** to drag it anywhere |
 | Show original | Shows the original text in small type on the subtitle bar |
 | Shortcut | Default ++alt+a++ |
 
@@ -159,50 +159,82 @@ For translating the **chat column of a live stream** on YouTube, Twitch and othe
 - Comments already translated aren't translated again when they scroll.
 - It can be turned on per frame (use one frame for screen text and another for chat at the same time).
 
-## 7. Meeting notes {#meeting}
+## 7. Screen + audio notes {#meeting}
 
-While you watch an online meeting, webinar, lecture or stream, the app collects **screenshots** and **transcribed, translated speech**, and when you stop it opens a **summary page with an AI summary** in your browser. No recording file is needed.
+While you watch an online meeting, YouTube video, stream, webinar or lecture, the app collects **screenshots** and **transcribed, translated speech**, and when you stop it opens a **summary page with an AI summary** in your browser. No recording file is needed.
 
 ### How to use
 
-1. Fit the frame over the area to record (for example the slide area of your meeting app).
-2. Press **📝 REC** on the menu bar (also available from the frame's right-click menu and the tray menu).
+1. Fit the frame over the area to record (for example the slide area of your meeting app or a video player).
+2. Press **📝 REC** on the menu bar (also available from the frame's right-click menu, **📝 Start screen + audio notes**, and the tray menu).
     - The frame and button turn orange.
     - Audio translation starts automatically if it was off.
-3. When the meeting ends, press **⏹ REC**.
-4. After the last utterance is processed, the AI summary is created and the summary page opens in your browser.
+3. To keep a particular screen, press **📸 SNP** while recording and it is added right away (or right-click the frame → **📸 Add the current screen to the record**).
+4. When you're done, press **⏹ REC**.
+5. After the last utterance is processed, the AI summary is created and the summary page opens in your browser.
 
-### What the page contains
+!!! tip "Record without showing subtitles"
+
+    Set **Settings → 🎧 Audio → Display** to **Don't show** to record notes without subtitles on screen.
+
+### What the summary page contains
 
 - **AI summary**: overview, flow of the discussion (with times), main topics, decisions and action items, key terms
-- **Timeline**: each screenshot with everything said while it was on screen (translation and original). Click an image to enlarge it.
+- **Timeline**: each screenshot followed by what was said while it was on screen (translation and original). Click an image to enlarge it.
+
+### Correcting and saving the summary page
+
+You can fix misheard words or names directly on the summary page.
+
+1. Press **✏️ Edit** at the top of the page.
+2. Click any text and correct it. To drop an unwanted screen, press the **✕** that appears at its top right; its lines are removed too.
+3. Press **💾 Save** and overwrite `index.html` in the notes folder (if a save dialog opens, choose that `index.html`).
+    - Some browsers save to your Downloads folder instead. In that case, replace `index.html` in the notes folder with the downloaded file.
+
+### Rebuilding the AI summary
+
+You can recreate just the AI summary from your corrected lines.
+
+1. Right-click **📝 REC** on the menu bar (or use the frame's right-click menu or the tray menu) → **🔄 Rebuild notes summary…**.
+2. Choose the notes folder.
+3. The saved summary page (your corrections and deleted screens) is read back, the AI summary is recreated, and the page reopens.
+
+!!! note "Notes made with v2.2.2 or later only"
+
+    Rebuilding uses the `record.json` file saved in the notes folder. Notes made with v2.2.1 or earlier can't be rebuilt.
 
 ### How screenshots are taken
 
-The frame is checked every second and saved only **when the screen has changed and settled**. Screens in mid-transition, repeats of the same screen, and small movements such as a webcam tile in the corner are skipped.
+The frame is checked every second, and a screenshot is saved **when the screen changes and then settles**. Screens in mid-transition and duplicates are skipped, as are small movements such as a webcam tile in the corner.
 
-Adjust how many are taken under **Settings → 🎧 Audio → 📝 Meeting notes screenshot sensitivity** (5 levels).
+**When the screen keeps moving, as in a video**, shots are taken at a fixed interval instead of waiting for it to settle (about every 15 seconds at sensitivity 3).
 
-| Level | When it captures | Good for |
+Adjust how many are taken under **Settings → 🎧 Audio → 📝 Notes screenshot sensitivity**.
+
+| Sensitivity | When a shot is taken | Best for |
 |---|---|---|
-| 1 Low | Only when the whole screen changes | Slide-based meetings |
-| 3 Standard | Normal slide changes | Most meetings and lectures |
-| 5 High | Even small changes such as annotations | Whiteboards, live screen-share work |
+| 0 No automatic shots | Only screens you take with 📸 SNP | Picking the screens yourself |
+| 1 Low | Only when the whole screen changes (videos: about every 60 s) | Slide-based meetings |
+| 3 Standard | Normal slide changes (videos: about every 15 s) | Most meetings, lectures and YouTube |
+| 5 High | Even small changes such as handwriting (videos: about every 5 s) | Whiteboards, hands-on screen sharing |
 
-### AI engine for the summary
+### AI engine used for the summary
 
-The summary uses the engine selected under **Settings → 🌐 AI Translation Engine** (if it has no key, another engine with a key is used). **An API key is required** — see [chapter 8](#engines).
+The summary uses the engine selected under **Settings → 🌐 AI Engine** (if that key is missing, another engine with a key is used). **An API key is required.** See [chapter 8](#engines).
 
-**Every utterance** is used, even in long meetings. When it doesn't fit in one request, each part is summarized first and then merged into one set of notes. Gemini accepts the most text per request, so it suits long meetings.
+**Every utterance** is used, even in long recordings. When it doesn't fit in one request, each part is summarized first and then merged. Gemini accepts the most text per request, so it suits long recordings.
 
 ### Where files are saved
 
-`Documents\SavannaTranslator_Output\Meetings\Meeting_date_time\`
+`Documents\SavannaTranslator_Output\Recordings\date_time_window-name\`
+
+Right-click **📝 REC** on the menu bar → **📂 Open notes folder** to open it quickly.
 
 | File | Contents |
 |---|---|
-| `index.html` | Summary page for the browser |
-| `meeting.md` | The same content as Markdown (for Obsidian, Notion, etc.) |
+| `index.html` | The summary page for your browser (edit and save here) |
+| `record.md` | The same content as Markdown (for Obsidian, Notion, etc.) |
+| `record.json` | Data used to rebuild the summary |
 | `images\` | Screenshots |
 
 ## 8. AI engines and API keys {#engines}
@@ -211,8 +243,8 @@ Choose the translation engine under **Settings → 🌐 AI Translation Engine**.
 
 | Engine | Key | Notes |
 |---|---|---|
-| ⚡ Free unlimited | Not needed | Works right away. Not available for meeting summaries or Vision translation |
-| Google Gemini | Required (free tier) | Fast and accurate; strong at image translation and long-meeting summaries. **Recommended to start** |
+| ⚡ Free unlimited | Not needed | Works right away. Not available for notes summaries or Vision translation |
+| Google Gemini | Required (free tier) | Fast and accurate; strong at image translation and summaries of long notes. **Recommended to start** |
 | OpenAI (ChatGPT) | Required (paid) | GPT-5.4 mini (recommended) / nano (cheapest) / GPT-5.4 (most accurate) |
 | Anthropic Claude | Required (paid) | Natural phrasing. Haiku 5.5 (recommended) / Sonnet 5.5 / Opus 5.5 |
 | DeepL | Required (free plan) | Natural sentences. No context memory or summaries |
@@ -309,15 +341,15 @@ All can be changed under **Settings → 🎨 Display & Keys** (audio under the *
 
 ??? question "Audio translation skips parts"
 
-    When your PC falls behind, queued audio is merged and processed together instead of being dropped. If it's still slow, set recognition quality to **Standard** or fix the source language.
+    When your PC falls behind, queued audio is merged and processed together instead of being dropped. If it's still slow, set recognition quality to **Standard** or **Light**, or fix the source language.
 
-??? question "The meeting AI summary couldn't be created"
+??? question "The AI summary of my notes couldn't be created"
 
-    No AI engine key is set, or the free engine is selected. Set up a key such as Gemini following [chapter 8](#engines). The screenshot and speech timeline is saved even without a summary.
+    No AI engine key is set, or the free engine is selected. Set up a key such as Gemini following [chapter 8](#engines). The screenshot and speech timeline is saved even without a summary. After setting a key, use **🔄 Rebuild notes summary…** to create the summary later.
 
 ??? question "Too many / too few screenshots"
 
-    Lower or raise **Settings → 🎧 Audio → 📝 Meeting notes screenshot sensitivity**.
+    Lower or raise **Settings → 🎧 Audio → 📝 Notes screenshot sensitivity**. Unwanted screens can be removed with ✕ while editing the summary page.
 
 ??? question "Do the frames show up in screen sharing or recordings?"
 
@@ -329,7 +361,7 @@ All can be changed under **Settings → 🎨 Display & Keys** (audio under the *
 
 ??? question "Where are settings and history stored?"
 
-    History and meeting notes are saved in `Documents\SavannaTranslator_Output`. Settings and history carry over when you extract a new version over the old folder.
+    History and screen + audio notes are saved in `Documents\SavannaTranslator_Output`. Settings and history carry over when you extract a new version over the old folder.
 
 ## 12. Support {#support}
 
