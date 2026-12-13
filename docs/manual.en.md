@@ -347,6 +347,15 @@ All can be changed under **Settings → 🎨 Display & Keys** (audio under the *
 
     No AI engine key is set, or the free engine is selected. Set up a key such as Gemini following [chapter 8](#engines). The screenshot and speech timeline is saved even without a summary. After setting a key, use **🔄 Rebuild notes summary…** to create the summary later.
 
+??? question "I pay for Claude (or ChatGPT), but the connection test fails"
+
+    Monthly plans such as Claude **Pro / Max** or ChatGPT **Plus / Pro** are billed separately from the **API** this app uses. Even with a monthly plan, your API credit balance starts at zero.
+
+    - **Claude**: buy credits under Plans & Billing in the [Claude Console](https://console.anthropic.com/settings/billing). Without credits, the connection test shows "Claude HTTP Error 400" or "Error (400): Your credit balance is too low…".
+    - **ChatGPT (OpenAI)**: buy credits under Billing on the [OpenAI Platform](https://platform.openai.com/settings/organization/billing).
+    - It can take a few minutes for credits to apply. You can keep using the same API key.
+    - To avoid extra cost, use **Google Gemini** (free tier) or the **⚡ Free unlimited** engine, which needs no key.
+
 ??? question "Too many / too few screenshots"
 
     Lower or raise **Settings → 🎧 Audio → 📝 Notes screenshot sensitivity**. Unwanted screens can be removed with ✕ while editing the summary page.

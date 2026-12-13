@@ -347,6 +347,15 @@ YouTube・Twitch などの **配信のチャット欄** を翻訳するための
 
     AI エンジンの API キーが設定されていないか、無料翻訳を選んでいます。[8章](#engines) の手順で Gemini などのキーを設定してください。要約が無くても、スクリーンショットと発言のタイムラインは保存されます。キーを設定した後に **🔄 記録のまとめを作り直す…** で、あとから要約を作れます。
 
+??? question "Claude（または ChatGPT）の有料プランを契約しているのに、接続テストがエラーになる"
+
+    Claude の **Pro / Max** や ChatGPT の **Plus / Pro** などの月額プランと、このアプリが使う **API** は、料金が別です。月額プランを契約していても、API 用のクレジットは 0 のままです。
+
+    - **Claude**：[Claude Console](https://console.anthropic.com/settings/billing) の「お支払い（Plans & Billing）」でクレジットを購入してください。クレジットが無いと、接続テストで「Claude HTTP エラー 400」または「エラー (400): Your credit balance is too low…」と表示されます。
+    - **ChatGPT（OpenAI）**：[OpenAI Platform](https://platform.openai.com/settings/organization/billing) の Billing でクレジットを購入してください。
+    - 購入後、反映まで数分かかることがあります。API キーはそのまま使えます。
+    - 追加料金をかけたくない時は、無料枠のある **Google Gemini** か、キー不要の **⚡ 無料・無制限翻訳** を使ってください。
+
 ??? question "スクリーンショットが多すぎる / 少なすぎる"
 
     **設定 → 🎧 音声翻訳 → 📝 記録のスクショ感度** を下げる / 上げてください。撮りすぎた画面は、まとめページの編集で ✕ を押せば消せます。
